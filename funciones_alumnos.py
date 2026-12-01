@@ -1,4 +1,6 @@
-import csv 
+import csv
+
+from alumno import Alumno
 
 NOTA_MINIMA = 6
 
@@ -12,7 +14,7 @@ def leer_alumnos(ruta):
      lector = csv.DictReader(archivo)
      for fila in lector:
          try:
-          alumnos.append({"nombre": fila["nombre"], "nota": int(fila["nota"])})
+          alumnos.append(Alumno(fila["nombre"], int(fila["nota"])))
          except (ValueError, TypeError, KeyError):
           print("fila inválida:", fila)
    except FileNotFoundError:
@@ -22,14 +24,20 @@ def leer_alumnos(ruta):
 
 def agregar_estado(alumnos):
  for alumno in alumnos:
-    alumno["estado"] = "Aprobado" if alumno["nota"] >= NOTA_MINIMA else "Desaprobado"
+    alumno.estado(alumnos)
 
 def escribir_csv(alumnos, ruta):
-  with open(ruta, "w", newline="", encoding="utf-8-sig") as archivo:
-    escritor = csv.DictWriter(archivo, fieldnames=["nombre", "nota", "estado"])
-    escritor.writeheader()
-    escritor.writerows(alumnos)
+    with open(ruta, "w", newline="", encoding="utf-8-sig") as archivo:
+        escritor = csv.DictWriter(archivo, fieldnames=["nombre", "nota", "estado"])
+        escritor.writeheader()
+        for alumno in alumnos:
+            escritor.writerow({
+                "nombre": alumno.nombre,
+                "nota": alumno.nota,
+                "estado": alumno.estado(),
+            })
 
 
 if __name__== "__main__":
-  print(calcular_promedio([7, 8, 9]))
+   for alumno in leer_alumnos("alumnos.csv"):
+        print(alumno)
