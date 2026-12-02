@@ -26,4 +26,4 @@ ordenados = sorted(alumnos, key=lambda a: a.nota, reverse=True)
 for posicion, alumno in enumerate(ordenados, start=1):
    print(f"#{posicion}. {alumno.nombre}: {alumno.nombre}")
 
-escribir_csv(alumnos,"salida1.csv")
+escribir_csv(alumnos,"salida.csv")
